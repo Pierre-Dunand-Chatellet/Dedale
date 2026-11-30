@@ -56,14 +56,6 @@ dans le Canvas. La ligne `r` donne la position verticale (`y`) et la colonne `c`
 la position horizontale (`x`), pas l'inverse, et chaque case commence à
 `c * taille_case` et `r * taille_case`.
 
-## Qui a écrit quoi
-
-Le codage des grilles et la première fonction d'affichage sont de moi. La
-génération, la résolution et l'interface (boutons, solution, légende) ont été
-écrites par une IA (Claude). Le logo (un mini labyrinthe, départ en rond, sortie
-en croix) est dessiné par moi et mis en SVG par l'IA ; `icone.png` en est la
-version pour la fenêtre.
-
 ## Lancer
 
 ```bash
