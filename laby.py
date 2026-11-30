@@ -2,16 +2,8 @@ import os
 import random
 import tkinter as tk
 
-# Codage des cases : 0 = passage, 1 = mur, 2 = sortie.
-# Le départ est toujours la case en haut à gauche, la sortie celle en bas à droite.
-
 
 def generer_dedale(lignes, colonnes):
-    """Crée un dédale au hasard (un seul chemin entre deux cases).
-
-    Parcours en profondeur avec une pile : depuis la case du sommet, on creuse
-    vers une case voisine (à deux pas) encore murée ; s'il n'y en a plus, on dépile.
-    """
     assert lignes % 2 == 1 and colonnes % 2 == 1, "dimensions impaires"
     grille = [[1] * colonnes for _ in range(lignes)]
     grille[0][0] = 0
@@ -34,10 +26,6 @@ def generer_dedale(lignes, colonnes):
 
 
 def resoudre(grille):
-    """Chemin le plus court du départ à la sortie (parcours en largeur avec une file).
-
-    Renvoie la liste des cases (ligne, colonne), ou None s'il n'y a pas de chemin.
-    """
     file = [(0, 0)]
     precedent = {(0, 0): None}
     while file:
@@ -62,7 +50,6 @@ FOND, NOIR, BLANC, DOUX = "#eceff3", "#111111", "#ffffff", "#444a55"
 BLEU, ROUGE = "#1f6feb", "#e5352b"
 CORPS = ("Bahnschrift", 12)
 GRAS = ("Bahnschrift", 12, "bold")
-# valeur de la case : (couleur, nom dans la légende)
 CASES = {0: (BLANC, "Passage"), 1: (NOIR, "Mur"), 2: (ROUGE, "Sortie")}
 
 
@@ -71,13 +58,13 @@ def afficher_dedale(lignes=11, colonnes=15):
     fenetre.title("Affichage du Dédale")
     icone = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icone.png")
     if os.path.exists(icone):
-        fenetre.icone = tk.PhotoImage(file=icone)       # garder une référence, sinon l'image disparaît
+        fenetre.icone = tk.PhotoImage(file=icone)
         fenetre.iconphoto(True, fenetre.icone)
     fenetre.configure(bg=FOND, padx=28, pady=20)
     fenetre.resizable(False, False)
 
     taille_case = 36
-    marge = 10                        # blanc entre le cadre et les murs du bord
+    marge = 10
     etat = {"grille": None, "solution": False}
 
     tk.Label(fenetre, text="Dédale", font=("Bahnschrift", 26, "bold"),
@@ -131,7 +118,7 @@ def afficher_dedale(lignes=11, colonnes=15):
         dessiner()
 
     def bouton(texte, commande):
-        bordure = tk.Frame(choix, bg=NOIR, padx=3, pady=3)   # Windows ne dessine pas la bordure d'un Button
+        bordure = tk.Frame(choix, bg=NOIR, padx=3, pady=3)
         bordure.pack(side="left", padx=(0, 10))
         b = tk.Button(bordure, text=texte, font=GRAS, relief="flat", bd=0, bg=BLANC, fg=NOIR,
                       padx=16, pady=6, width=17, cursor="hand2", command=commande)
