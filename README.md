@@ -1,3 +1,5 @@
+<img src="logo.svg" width="96" alt="Logo : un mini labyrinthe">
+
 # Dédale
 
 ![Aperçu du projet](apercu.png)
@@ -41,6 +43,12 @@ renvoie `None` si la sortie est inaccessible.
 - Pour une autre taille, changer la dernière ligne du fichier :
   `afficher_dedale(21, 31)` (deux nombres impairs).
 
+## Captures
+
+| Un dédale neuf | Après « Passer » |
+| --- | --- |
+| ![Dédale neuf](captures/nouveau.png) | ![Après Passer](captures/passer.png) |
+
 ## Ce que j'ai appris
 
 Le plus dur a été l'affichage : passer d'une case `grille[r][c]` à un rectangle
@@ -52,7 +60,9 @@ la position horizontale (`x`), pas l'inverse, et chaque case commence à
 
 Le codage des grilles et la première fonction d'affichage sont de moi. La
 génération, la résolution et l'interface (boutons, solution, légende) ont été
-écrites par une IA (Claude).
+écrites par une IA (Claude). Le logo (un mini labyrinthe, départ en rond, sortie
+en croix) est dessiné par moi et mis en SVG par l'IA ; `icone.png` en est la
+version pour la fenêtre.
 
 ## Lancer
 
@@ -60,7 +70,8 @@ génération, la résolution et l'interface (boutons, solution, légende) ont é
 python laby.py
 ```
 
-Tkinter est fourni avec Python. L'interface utilise la police Bahnschrift
+Tkinter est fourni avec Python. Garder `icone.png` à côté du programme pour
+l'icône de la fenêtre. L'interface utilise la police Bahnschrift
 (Windows) ; ailleurs, une autre police la remplace.
 
 ---

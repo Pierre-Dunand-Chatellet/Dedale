@@ -1,3 +1,4 @@
+import os
 import random
 import tkinter as tk
 
@@ -68,6 +69,10 @@ CASES = {0: (BLANC, "Passage"), 1: (NOIR, "Mur"), 2: (ROUGE, "Sortie")}
 def afficher_dedale(lignes=11, colonnes=15):
     fenetre = tk.Tk()
     fenetre.title("Affichage du Dédale")
+    icone = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icone.png")
+    if os.path.exists(icone):
+        fenetre.icone = tk.PhotoImage(file=icone)       # garder une référence, sinon l'image disparaît
+        fenetre.iconphoto(True, fenetre.icone)
     fenetre.configure(bg=FOND, padx=28, pady=20)
     fenetre.resizable(False, False)
 
